@@ -49,20 +49,60 @@ if(canvas.requestPointerLock){
     catch(error){unlocked();}
   };
 }
+// Cap GPU work independently of display size, especially on fullscreen monitors.
+let limit=1280;
+function fitCanvas(){
+  const w=canvas.clientWidth, h=canvas.clientHeight;
+  if(!w || !h)return;
+  const scale=Math.min(1,limit/w,720/h);
+  const width=Math.round(w*scale),height=Math.round(h*scale);
+  if(canvas.width!==width || canvas.height!==height){
+    canvas.width=width;
+    canvas.height=height;
+  }
+}
+fitCanvas();
+new ResizeObserver(fitCanvas).observe(canvas);
+// Ignore scene-load stalls. Reduce resolution only after sustained slow frames.
+function watchFrames(){
+  let last=0, total=0, frames=0, slow=0;
+  function sample(now){
+    const dt=now-last;
+    last=now;
+    if(!document.hidden && dt>0 && dt<250){
+      total+=dt;
+      frames++;
+      if(total>=2500){
+        const fps=1000*frames/total;
+        slow=fps<34 ? slow+1 : 0;
+        if(slow>=2 && limit>800){
+          limit=limit===1280 ? 960 : 800;
+          fitCanvas();
+          slow=0;
+        }
+        if(location.search.includes('diagnostics=1'))
+          console.info('Orbit Valley frames',Math.round(fps),canvas.width,canvas.height);
+        total=frames=0;
+      }
+    }
+    if(limit>800 || location.search.includes('diagnostics=1'))requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+}
 const loader=document.createElement('script');
-loader.src='Build/WebDemo.loader.js?v=2';
+loader.src='Build/WebDemo.loader.js?v=3';
 loader.onerror=failed;
 loader.onload=()=>createUnityInstance(canvas,{
-  dataUrl:'Build/WebDemo.data.unityweb?v=2',
-  frameworkUrl:'Build/WebDemo.framework.js.unityweb?v=2',
-  codeUrl:'Build/WebDemo.wasm.unityweb?v=2',
-  streamingAssetsUrl:'StreamingAssets', companyName:'Orbit Valley', productName:'Orbit Valley',productVersion:'1.0',devicePixelRatio:1
+  dataUrl:'Build/WebDemo.data.unityweb?v=3',
+  frameworkUrl:'Build/WebDemo.framework.js.unityweb?v=3',
+  codeUrl:'Build/WebDemo.wasm.unityweb?v=3',
+  streamingAssetsUrl:'StreamingAssets', companyName:'Orbit Valley', productName:'Orbit Valley',productVersion:'1.0',devicePixelRatio:1,matchWebGLToCanvasSize:false
 },p=>{bar.value=p;message.textContent=p>.95?'Preparing the mountain…':'Loading Orbit Valley · '+Math.round(p*100)+'%'}).then(game=>{
   document.querySelector('#loading').hidden=true;
   const button=document.querySelector('#expand');
   button.disabled=false;
   button.onclick=()=>game.SetFullscreen(1);
-  canvas.focus();
+  canvas.focus(); watchFrames();
 }).catch(failed);
 document.body.appendChild(loader);
 </script>
