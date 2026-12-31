@@ -90,12 +90,12 @@ function watchFrames(){
   requestAnimationFrame(sample);
 }
 const loader=document.createElement('script');
-loader.src='Build/WebDemo.loader.js?v=3';
+loader.src='Build/WebDemo.loader.js?v=4';
 loader.onerror=failed;
 loader.onload=()=>createUnityInstance(canvas,{
-  dataUrl:'Build/WebDemo.data.unityweb?v=3',
-  frameworkUrl:'Build/WebDemo.framework.js.unityweb?v=3',
-  codeUrl:'Build/WebDemo.wasm.unityweb?v=3',
+  dataUrl:'Build/WebDemo.data.unityweb?v=4',
+  frameworkUrl:'Build/WebDemo.framework.js.unityweb?v=4',
+  codeUrl:'Build/WebDemo.wasm.unityweb?v=4',
   streamingAssetsUrl:'StreamingAssets', companyName:'Orbit Valley', productName:'Orbit Valley',productVersion:'1.0',devicePixelRatio:1,matchWebGLToCanvasSize:false
 },p=>{bar.value=p;message.textContent=p>.95?'Preparing the mountain…':'Loading Orbit Valley · '+Math.round(p*100)+'%'}).then(game=>{
   document.querySelector('#loading').hidden=true;
