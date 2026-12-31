@@ -62,13 +62,14 @@ SubShader {
         color=masonry(tile,float3(.31,.098,.044),.5);
         color*=.78+.29*sin(frac(tile.x)*3.14159)+.19*frac(tile.y);
         if(_Lodge>.5)color*=float3(.44,.44,.55);
-        // Some roof sheets have reversed winding. Only dust the exposed top.
+        // Some roof sheets have reversed winding. Cover only the exposed top.
         n=IS_FRONT_VFACE(facing,n,-n);
         float drift=noise(p.xz*float2(.22,.38)+p.y*.17);
-        float dust=smoothstep(.28,.78,n.y)*lerp(.18,.70,smoothstep(.18,.82,drift));
-        // Keep the tile contours visible through the thin snow.
-        float relief=lerp(.84,1.0,sin(frac(tile.x)*3.14159));
-        color=lerp(color,float3(.68,.79,.96)*relief,dust);
+        // Deep drifts bury the tile seams, with cooler shadows in shallow pockets.
+        float depth=smoothstep(.12,.84,drift);
+        float cover=smoothstep(.24,.62,n.y)*lerp(.86,.995,depth);
+        float3 snow=lerp(float3(.56,.69,.90),float3(.88,.94,1.0),depth);
+        color=lerp(color,snow,cover);
     } else if(_SurfaceKind<2.5){
         color=trim*(.76+.24*noise(uv*float2(.51,8)));
         if(n.y>.99)color=float3(.43,.51,.64);
