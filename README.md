@@ -1,8 +1,8 @@
 # Orbit Valley
 
-**[Play Orbit Valley in your browser](https://lucy-giang3.github.io/Orbit-Valley/)** · Desktop keyboard and mouse · Unity 6 · C# · URP
+**[Play Orbit Valley in your browser](https://lucy-giang3.github.io/Orbit-Valley/)** · Unity 6 · C# · URP
 
-One night, three judges, and a perfect 30 to chase. Check in with Rupert at Baby Bear Lodge, pick a line through the floodlit slopes, and land tricks before you cross the finish. The judges reveal their marks one at a time.
+Come join the Annual Snowboarding Competition over at Orbit Valley!
 
 ![A run through Orbit Valley, from takeoff to landing](media/run.gif)
 
