@@ -314,7 +314,8 @@ public class ProceduralSlopeGenerator : MonoBehaviour
             || Time.unscaledTime < nextTreeCullTime)
             return;
 
-        nextTreeCullTime = Time.unscaledTime + treeCullInterval;
+        nextTreeCullTime = Time.unscaledTime + (Application.platform == RuntimePlatform.WebGLPlayer
+            ? Mathf.Max(.15f, treeCullInterval) : treeCullInterval);
         CullTreesToCameraView();
     }
 
@@ -344,7 +345,8 @@ public class ProceduralSlopeGenerator : MonoBehaviour
 
         BuildFeatures();
 
-        float spacing = Mathf.Max(0.25f, vertexSpacing);
+        // Keep path clipping and collider alignment on a coarser browser grid.
+        float spacing = Mathf.Max(Application.platform == RuntimePlatform.WebGLPlayer ? 2f : 0.25f, vertexSpacing);
         int widthSegments = Mathf.Max(2, Mathf.RoundToInt(width / spacing));
         int lengthSegments = Mathf.Max(2, Mathf.RoundToInt(length / spacing));
         while ((long)(widthSegments + 1) * (lengthSegments + 1) > MaxVertices)
@@ -1510,7 +1512,10 @@ public class ProceduralSlopeGenerator : MonoBehaviour
             return;
 
         Vector3 cameraPosition = camera.transform.position;
-        float maxDistanceSqr = treeViewDistance * treeViewDistance;
+        float distance = treeViewDistance;
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+            distance = Mathf.Min(distance, broadcastView ? 320f : 180f);
+        float maxDistanceSqr = distance * distance;
         List<int> toHide = null;
         foreach (KeyValuePair<int, GameObject> pair in visibleTrees)
         {

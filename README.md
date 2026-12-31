@@ -4,7 +4,7 @@
 
 Come join the Annual Snowboarding Competition over at Orbit Valley!
 
-![A run through Orbit Valley, from takeoff to landing](media/run.gif)
+![Landing a 360 spin grab in Orbit Valley](media/run.gif)
 
 I started with plans for a much larger ski resort. For this solo demo, I narrowed the game down to a single competition so I could spend more time on the feel of a turn, the timing of a landing, and the transition from a quiet lodge to a live broadcast.
 
@@ -55,4 +55,4 @@ I modeled and animated all the 3D characters, props and environments. The deer, 
 
 ## Repository scope
 
-This portfolio contains the C# gameplay systems, editor tools, shaders and captured media. The full Unity project, source models, textures and audio are kept separately. The two GIFs show separate Unity Play Mode captures of a 180 grab and the judges’ reveal. The [browser build](https://lucy-giang3.github.io/Orbit-Valley/) is the playable version. Built with Unity 6000.6.11f1, Universal Render Pipeline, Cinemachine and the Input System.
+This portfolio contains the C# gameplay systems, editor tools, shaders and captured media. The full Unity project, source models, textures and audio are kept separately. The two GIFs show separate Unity Play Mode captures of a 360 spin grab and the judges’ reveal. The [browser build](https://lucy-giang3.github.io/Orbit-Valley/) is the playable version. Built with Unity 6000.6.11f1, Universal Render Pipeline, Cinemachine and the Input System.

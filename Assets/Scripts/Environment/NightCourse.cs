@@ -184,7 +184,7 @@ public sealed class NightCourse : MonoBehaviour
         var anchor = GameObject.Find("BlizzardParticles");
         if (!anchor || !anchor.TryGetComponent<ParticleSystem>(out var flakes)) return;
         var main = flakes.main;
-        main.maxParticles = 8600;
+        main.maxParticles = Application.platform == RuntimePlatform.WebGLPlayer ? 3300 : 8600;
         // The emitter follows the rider. Keep the densest snow ahead and upwind.
         var box = flakes.shape;
         box.shapeType = ParticleSystemShapeType.Box;
@@ -198,7 +198,7 @@ public sealed class NightCourse : MonoBehaviour
         main.startLifetime = new ParticleSystem.MinMaxCurve(2.4f,3.7f);
         main.startSpeed = 0;
         var emission = flakes.emission;
-        emission.rateOverTime = 2590;
+        emission.rateOverTime = Application.platform == RuntimePlatform.WebGLPlayer ? 980 : 2590;
         var velocity = flakes.velocityOverLifetime;
         velocity.enabled = true;
         velocity.space = ParticleSystemSimulationSpace.World;
