@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orbit Valley · Play the demo</title>
-<meta name="description" content="Ride a moonlit mountain and put together a perfect run in Lucy Giang's snowboarding game.">
+<meta name="description" content="Ride a moonlit mountain and put together a perfect run in this snowboarding competition.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#201f20;color:#fffbed;display:grid;min-height:100svh;place-items:center;font:16px/1.5 system-ui,sans-serif}
@@ -39,13 +39,23 @@ function failed(error){
   message.textContent="Couldn't start Orbit Valley. Enable WebGL 2 and hardware acceleration, then reload.";
   bar.hidden=true;
 }
+// Some embedded browsers deny pointer lock even after a click. Keep normal
+// mouse movement and keyboard input available instead of aborting the game.
+if(canvas.requestPointerLock){
+  const lock=canvas.requestPointerLock.bind(canvas);
+  const unlocked=()=>{canvas.style.cursor='auto';console.info('Using unlocked mouse input.');};
+  canvas.requestPointerLock=(...args)=>{
+    try{return lock(...args)?.catch(unlocked);}
+    catch(error){unlocked();}
+  };
+}
 const loader=document.createElement('script');
-loader.src='Build/WebDemo.loader.js';
+loader.src='Build/WebDemo.loader.js?v=2';
 loader.onerror=failed;
 loader.onload=()=>createUnityInstance(canvas,{
-  dataUrl:'Build/WebDemo.data.unityweb',
-  frameworkUrl:'Build/WebDemo.framework.js.unityweb',
-  codeUrl:'Build/WebDemo.wasm.unityweb',
+  dataUrl:'Build/WebDemo.data.unityweb?v=2',
+  frameworkUrl:'Build/WebDemo.framework.js.unityweb?v=2',
+  codeUrl:'Build/WebDemo.wasm.unityweb?v=2',
   streamingAssetsUrl:'StreamingAssets', companyName:'Orbit Valley', productName:'Orbit Valley',productVersion:'1.0',devicePixelRatio:1
 },p=>{bar.value=p;message.textContent=p>.95?'Preparing the mountain…':'Loading Orbit Valley · '+Math.round(p*100)+'%'}).then(game=>{
   document.querySelector('#loading').hidden=true;
