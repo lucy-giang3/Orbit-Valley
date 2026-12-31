@@ -81,7 +81,11 @@ public sealed class JudgesDesk
         judge.breathPivot.localPosition = Vector3.right*((index-1)*Spacing/Scale);
         var model = judge.model = Object.Instantiate(models.character,judge.breathPivot,false);
         model.name = species;
-        if (model.TryGetComponent<Animator>(out var animator)) animator.enabled = false;
+        // Player builds require an active Animator to sample non-legacy FBX clips.
+        if (!model.TryGetComponent<Animator>(out var animator)) animator=model.AddComponent<Animator>();
+        animator.runtimeAnimatorController=null;
+        animator.enabled=true;
+        animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
         models.resting.SampleAnimation(model,0);
         model.transform.localPosition = Vector3.up*1.126f;
         var bones = model.GetComponentsInChildren<Transform>(true);

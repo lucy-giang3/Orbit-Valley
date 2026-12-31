@@ -1,6 +1,6 @@
 # Orbit Valley
 
-**[Play Orbit Valley in your browser](https://lucy-giang3.github.io/Orbit-Valley/)** · Desktop keyboard and mouse · Unity 6 · C# · URP
+**[Play Orbit Valley in your browser](https://lucy-giang3.github.io/Orbit-Valley/)** · Desktop keyboard and mouse · ~75 MB first load · Unity 6 · C# · URP
 
 One night, three judges, and a perfect 30 to chase. Check in with Rupert at Baby Bear Lodge, pick a line through the floodlit slopes, and land tricks before you cross the finish. The judges reveal their marks one at a time.
 
@@ -16,7 +16,7 @@ Select **Start Game** with **Enter**. Walk up to Rupert and press **E** to regis
 | --- | --- |
 | Navigate menus | WASD or arrows, Enter to select |
 | Walk / sprint in the lodge | WASD / hold Shift |
-| Talk / advance dialogue / previous instruction | E / E / Q |
+| Talk or advance / previous instruction | E / Q |
 | Push off / carve / brake | W / A or D / Shift |
 | Jump / grab | Space / hold E in the air |
 | Spin / flip | A or D / W or S while grabbing |
@@ -43,7 +43,7 @@ Spins and flips share a limited turning force. Reversing direction takes time, a
 
 I wanted players to see where they were headed before leaving the lodge. The window looks out onto rolling snow and the same pine models used on the course. Inside, warm lights, a check-in sign and the board rack draw the eye toward Rupert. Outside, alternating floodlights mark the trail edges, red accents pick out ramps, and a glowing checkered boundary signals the finish.
 
-![The three routes under floodlights during the opening broadcast](media/course.png)
+![The course under floodlights during the opening broadcast](media/course.png)
 
 [Course audio](Assets/Scripts/CourseAudio.cs) uses separate wind, riding and braking loops. A landing gets a short impact sound. A drumroll and three card cues give the judges' reveal its own rhythm. The broadcast cameras, dialogue, instructions, race and results are phases of [one run controller](Assets/Scripts/DemoRun.cs), so the game can hand control to the player after the countdown and take it back for the finish.
 
@@ -70,5 +70,4 @@ I modeled and animated all the 3D characters, props and environments. The deer, 
 
 ## Repository scope
 
-This portfolio contains the C# gameplay systems, editor tools, shaders and captured media. The full Unity project, source models, textures and audio are kept separately. The [browser build](https://lucy-giang3.github.io/Orbit-Valley/) is the playable version. Built with Unity 6000.6.11f1, Universal Render Pipeline, Cinemachine and the Input System.
-
+This portfolio contains the C# gameplay systems, editor tools, shaders and captured media. The full Unity project, source models, textures and audio are kept separately. The two GIFs show separate Unity Play Mode captures of a 180 grab and the judges’ reveal. The [browser build](https://lucy-giang3.github.io/Orbit-Valley/) is the playable version. Built with Unity 6000.6.11f1, Universal Render Pipeline, Cinemachine and the Input System.

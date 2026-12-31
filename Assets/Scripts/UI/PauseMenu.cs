@@ -92,7 +92,13 @@ public class PauseMenu : MonoBehaviour
         {
             case 0: StartGame(); break;
             case 1: settings=true; break;
-            case 2: Quit(); break;
+            case 2:
+#if UNITY_WEBGL && !UNITY_EDITOR
+                Application.OpenURL("https://github.com/lucy-giang3/Orbit-Valley");
+#else
+                Quit();
+#endif
+                break;
         }
     }
 
@@ -153,6 +159,9 @@ public class PauseMenu : MonoBehaviour
     {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying=false;
+#elif UNITY_WEBGL
+        firstScene=true;
+        Load(Lodge);
 #else
         Application.Quit();
 #endif

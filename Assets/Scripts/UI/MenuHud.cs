@@ -61,7 +61,11 @@ public static partial class DemoHud
         }
         Option(0,"Start Game");
         Option(1,"Settings");
+#if UNITY_WEBGL && !UNITY_EDITOR
+        Option(2,"View project");
+#else
         Option(2,"Quit");
+#endif
         selected=selectedIndex;
         return clicked;
     }
