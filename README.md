@@ -8,22 +8,7 @@ Come join the Annual Snowboarding Competition over at Orbit Valley!
 
 I started with plans for a much larger ski resort. For this solo demo, I narrowed the game down to a single competition so I could spend more time on the feel of a turn, the timing of a landing, and the transition from a quiet lodge to a live broadcast.
 
-## First run
-
-Select **Start Game** with **Enter**. Walk up to Rupert and press **E** to register. In the air, try a short grab first. Release **E** before touchdown, even if the board looks level.
-
-| Action | Controls |
-| --- | --- |
-| Navigate menus | WASD or arrows, Enter to select |
-| Walk / sprint in the lodge | WASD / hold Shift |
-| Talk or advance / previous instruction | E / Q |
-| Push off / carve / brake | W / A or D / Shift |
-| Jump / grab | Space / hold E in the air |
-| Spin / flip | A or D / W or S while grabbing |
-| Look around / look back | Mouse / Tab |
-| Toggle the guide / pause | P / Esc |
-
-## Getting the board to feel right
+## Player Controls and Snowboard Mechanics
 
 The first version lost so much speed on uneven snow that a small bump could stop the rider. Lowering friction helped, but the board still needed to bite into a turn. In [SnowboardController](Assets/Scripts/Player/SnowboardController.cs) I project the board's heading onto the slope, separate forward and sideways motion, and increase lateral grip as the player carves. A downhill boost helps the board carry speed over bumps. It switches off on ramps so the launch follows the approach.
 
