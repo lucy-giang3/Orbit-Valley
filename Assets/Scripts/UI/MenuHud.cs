@@ -108,7 +108,7 @@ public static partial class DemoHud
         Binding(649,0,"W / A / D","Push off / steer");
         Binding(649,1,"Shift","Brake");
         Binding(649,2,"Space","Jump");
-        Binding(649,3,"E","Grab in midair");
+        Binding(649,3,"RMB","Hold right click to grab");
         Binding(649,4,"WASD","Spin / flip while grabbing");
         Binding(649,5,"Tab","Look back");
         Binding(649,6,"P","Show / hide controls");

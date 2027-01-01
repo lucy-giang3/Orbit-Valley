@@ -14,6 +14,8 @@ The first version lost so much speed on uneven snow that a small bump could stop
 
 I kept the rider's collision shape stable and rotate the visible model during tricks. That avoids unpredictable collisions halfway through a flip, but it means the game has to judge the landing explicitly. I compare the rider's up vector with the snow normal and check the rotation against the nearest half-turn. That lets the rider land facing either way. Touching down sideways, upside down, or still grabbing causes a wipeout.
 
+Hold the **right mouse button (RMB)** in midair to grab the board. Use **A/D** to spin or **W/S** to flip. Release RMB before landing. **E** is for interaction and advancing text.
+
 Spins and flips share a limited turning force. Reversing direction takes time, and control drops on descent. Releasing the grab slows rotation gradually. The player has to decide when to stop a trick while there is still time to land it.
 
 | Carving | Braking |

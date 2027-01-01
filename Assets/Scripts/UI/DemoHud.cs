@@ -191,7 +191,7 @@ public static partial class DemoHud
         Row(1,"A / D","Steer",54);
         Row(2,"Shift","Brake",54);
         Row(3,"Space","Jump",64);
-        Row(4,"E","Grab",25);
+        Row(4,"RMB","Hold to grab",49);
         Row(5,"WASD","Spin / flip in grab",60);
         Row(6,"Tab","Look back",45);
         Row(7,"P","to hide",21);

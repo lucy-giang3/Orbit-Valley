@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 ///
 /// CONTROLS
 ///   Ground:  A/D or Left/Right = steer & carve   W/Up = small shuffle push (gravity does the real work)   Left Shift = brake   Space = jump
-///   Air:     Hold Right Mouse or E to grab, then A/D = spin (yaw), W/S = front/back flip
+///   Air:     Hold the right mouse button to grab, then A/D = spin (yaw), W/S = front/back flip
 ///            (or hold Left Mouse and drag while grabbing to spin/flip)
 ///
 /// DESIGN NOTES
@@ -305,8 +305,6 @@ public class SnowboardController : MonoBehaviour
             if (kb.spaceKey.wasPressedThisFrame) jumpBufferTimer = jumpBufferTime;
 
             backwardCamHeld = kb.tabKey.isPressed;
-
-            if (kb.eKey.isPressed) isGrabbing = true;
         }
 
         Mouse mouse = Mouse.current;
@@ -590,7 +588,7 @@ public class SnowboardController : MonoBehaviour
         if (snowSprayParticles != null) snowSprayParticles.Emit(landingBurstCount);
 
         // Physics can run before Update refreshes the cached grab input.
-        bool held = Keyboard.current?.eKey.isPressed == true || Mouse.current?.rightButton.isPressed == true;
+        bool held = Mouse.current?.rightButton.isPressed == true;
         if (held || tilt > landingTolerance || yawDev > landingTolerance)
         {
             Wipeout(wipeoutSpeedKeep, Vector3.zero);

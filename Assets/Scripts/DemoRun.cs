@@ -29,7 +29,7 @@ public sealed class DemoRun : MonoBehaviour
     readonly string[] lessons = {
         "OBJECTIVE\nReach the end zone at the bottom of the slope. Show the judges your best tricks along the way to score points.",
         "RIDING\nCarving side to side can help you pick up speed.",
-        "TRICKS\nWhile in the air, hold [E] to grab the board. While the board is grabbed, you can hold down the movement keys [WASD] to attempt spins and flips. Release grab early to slow the rotation. Be sure to let go before you land, and more importantly to land upright."
+        "TRICKS\nIn midair, hold the right mouse button [RMB] to grab the board. While grabbing, use [WASD] to spin or flip. Release early to slow your rotation. Let go before landing and land upright to avoid a wipeout."
     };
 
     float Z => hill.transform.InverseTransformPoint(rider.transform.position).z;
