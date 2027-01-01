@@ -34,6 +34,10 @@ I wanted players to see where they were headed before leaving the lodge. The win
 
 ## Where I spent the frame budget
 
+The course generator targets **1,200 trees**. To keep the forest dense while reducing rendering work, I check each tree’s distance from the active camera and whether it falls inside a slightly padded camera view. Trees outside those limits return to a pool, ready to reuse farther down the slope. The extra margin keeps trees near the screen edges from popping in as the rider turns.
+
+![Unity Scene view on the left shows tree visibility changing as the rider moves downhill on the right](media/occlusion-cull.gif)
+
 | Problem | Implementation and tradeoff |
 | --- | --- |
 | Trees disappeared during camera cuts | The [terrain generator](Assets/Scripts/Environment/ProceduralSlopeGenerator.cs) culls against the active broadcast or gameplay camera. It refreshes immediately on cuts and reuses pooled trees between views. This shifts some work to camera changes. |
@@ -53,6 +57,8 @@ Three routes give players different approaches to the ramps. A short combo windo
 
 I modeled and animated all the 3D characters, props and environments. The deer, beaver and rabbit share a rig and score-raising animation. Species-specific features and staggered breathing distinguish them. [JudgesDesk](Assets/Scripts/JudgesDesk.cs) tracks the hand bones so each sign follows the animation once it leaves the table.
 
+[Explore the 3D modeling and animation process](3D-Design.md)
+
 ## Repository scope
 
-This portfolio contains the C# gameplay systems, editor tools, shaders and captured media. The full Unity project, source models, textures and audio are kept separately. The two GIFs show separate Unity Play Mode captures of a 360 spin grab and the judges’ reveal. The [browser build](https://lucy-giang3.github.io/Orbit-Valley/) is the playable version. Built with Unity 6000.6.11f1, Universal Render Pipeline, Cinemachine and the Input System.
+This portfolio contains the C# gameplay systems, editor tools, shaders and captured media. The full Unity project, source models, textures and audio are kept separately. The gameplay GIFs show a 360 spin grab, tree culling and the judges’ reveal. The [browser build](https://lucy-giang3.github.io/Orbit-Valley/) is the playable version. Built with Unity 6000.6.11f1, Universal Render Pipeline, Cinemachine and the Input System.
