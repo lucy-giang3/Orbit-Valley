@@ -30,10 +30,11 @@ footer{font-size:14px;margin-top:12px;color:#dedad2}
 <canvas width="1280" height="720" id="game" tabindex="0" aria-label="Orbit Valley snowboarding game"></canvas>
 <div id="loading"><strong id="status" role="status">Loading Orbit Valley…</strong><progress max="1" value="0"></progress><p>Use a desktop browser with a keyboard and mouse.</p></div>
 </section>
-<footer><div>Enter to select · WASD to move · E to talk · Space to jump · Esc to pause</div><a href="https://github.com/lucy-giang3/Orbit-Valley" target="_blank" rel="noopener">About the game ↗</a></footer>
+<footer><div>Enter to select · WASD to move · E to talk · Space to jump · Hold right click to grab · Esc to pause</div><a href="https://github.com/lucy-giang3/Orbit-Valley" target="_blank" rel="noopener">About the game ↗</a></footer>
 </main>
 <script>
 const canvas=document.querySelector('#game'), bar=document.querySelector('progress'), message=document.querySelector('#status');
+canvas.addEventListener('contextmenu', event => event.preventDefault());
 function failed(error){
   console.error(error);
   message.textContent="Couldn't start Orbit Valley. Enable WebGL 2 and hardware acceleration, then reload.";
@@ -90,12 +91,12 @@ function watchFrames(){
   requestAnimationFrame(sample);
 }
 const loader=document.createElement('script');
-loader.src='Build/WebDemo.loader.js?v=6';
+loader.src='Build/WebDemo.loader.js?v=7';
 loader.onerror=failed;
 loader.onload=()=>createUnityInstance(canvas,{
-  dataUrl:'Build/WebDemo.data.unityweb?v=6',
-  frameworkUrl:'Build/WebDemo.framework.js.unityweb?v=6',
-  codeUrl:'Build/WebDemo.wasm.unityweb?v=6',
+  dataUrl:'Build/WebDemo.data.unityweb?v=7',
+  frameworkUrl:'Build/WebDemo.framework.js.unityweb?v=7',
+  codeUrl:'Build/WebDemo.wasm.unityweb?v=7',
   streamingAssetsUrl:'StreamingAssets', companyName:'Orbit Valley', productName:'Orbit Valley',productVersion:'1.0',devicePixelRatio:1,matchWebGLToCanvasSize:false
 },p=>{bar.value=p;message.textContent=p>.95?'Preparing the mountain…':'Loading Orbit Valley · '+Math.round(p*100)+'%'}).then(game=>{
   document.querySelector('#loading').hidden=true;
