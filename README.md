@@ -4,41 +4,27 @@
 
 Come join the Annual Snowboarding Competition over at Orbit Valley!
 
-![Landing a 360 spin grab in Orbit Valley](media/run.gif)
+![Slope run gameplay](media/run.gif)
 
-I started with plans for a much larger ski resort. For this solo demo, I narrowed the game down to a single competition so I could spend more time on the feel of a turn, the timing of a landing, and the transition from a quiet lodge to a live broadcast.
+I started with plans for a game involving a much larger ski resort and open-world play. For this demo, I narrowed the game down to a single competition so I could spend more time on the feel of riding/performing tricks and creating an immersive environment. 
 
-## Player Controls and Snowboard Mechanics
+## Snowboard Mechanics
 
-The first version lost so much speed on uneven snow that a small bump could stop the rider. Lowering friction helped, but the board still needed to bite into a turn. In [SnowboardController](Assets/Scripts/Player/SnowboardController.cs) I project the board's heading onto the slope, separate forward and sideways motion, and increase lateral grip as the player carves. A downhill boost helps the board carry speed over bumps. It switches off on ramps so the launch follows the approach.
+To achieve a more realistic and convincing snowboarding feel, I looked to action shots of real snowboarders and grabbed the frames to get a reference for an animation cycle. From there, I added carving sway and squash-and-stretch anticipation on jumps to my own game character. 
+
+As for the player controller, I wanted to balance freedom in movement with realistic limitations. While they are features meant for limiting the player, physics constraints like gravity and friction actually add to player experience because (1) they make for a more realistic and therefore more immersive world and (2) they force actions into meaningful choices. Difficulty creates value and as such, the constraint is what gives the player a sense of accomplishment when they succeed. When building worlds, it is also just important to preserve the suspension of disbelief. On the other hand, hard-limits can be frustrating and punishing. Players seek agency to do things they can't normally achieve in the real-world. Afterall, this is a video game and players generally judge a game by how responsive and rewarding it feels in their hands, rather than how faithfully it recreates real-life.
+
+The first version of the player controller lost so much speed on uneven snow that a small bump could stop the rider. Lowering friction helped, but the board still needed to bite into a turn. In [SnowboardController](Assets/Scripts/Player/SnowboardController.cs) I project the board's heading onto the slope, separate forward and sideways motion, and increase lateral grip as the player carves. A downhill boost helps the board carry speed over bumps. It switches off on ramps so the launch follows the approach. Coyote time is also always a good trick for giving players more forgiveness in response time, thus reducing potential frustration.
 
 I kept the rider's collision shape stable and rotate the visible model during tricks. That avoids unpredictable collisions halfway through a flip, but it means the game has to judge the landing explicitly. I compare the rider's up vector with the snow normal and check the rotation against the nearest half-turn. That lets the rider land facing either way. Touching down sideways, upside down, or still grabbing causes a wipeout.
 
-Hold the **right mouse button (RMB)** in midair to grab the board. Use **A/D** to spin or **W/S** to flip. Release RMB before landing. **E** is for interaction and advancing text.
-
 Spins and flips share a limited turning force. Reversing direction takes time, and control drops on descent. Releasing the grab slows rotation gradually. The player has to decide when to stop a trick while there is still time to land it.
 
-| Carving | Braking |
-| --- | --- |
-| ![One narrow curved groove following the tail](media/carve.png) | ![The board pushes a wider strip of snow under braking](media/brake.png) |
-
-[The track mesh](Assets/Scripts/Player/SnowboardTrackEffect.cs) originally widened whenever the board turned across its direction of travel. That made a carve look like a skid. I moved the normal contact point to the animated tail marker and blend toward a full-width sweep only under braking.
-
-## Building a place around the race
-
-![The lodge counter, board rack and Rupert](media/lodge.png)
-
-I wanted players to see where they were headed before leaving the lodge. The window looks out onto rolling snow and the same pine models used on the course. Inside, warm lights, a check-in sign and the board rack draw the eye toward Rupert. Outside, alternating floodlights mark the trail edges, red accents pick out ramps, and a glowing checkered boundary signals the finish.
-
-![The course under floodlights during the opening broadcast](media/course.png)
-
-[Course audio](Assets/Scripts/CourseAudio.cs) uses separate wind, riding and braking loops. A landing gets a short impact sound. A drumroll and three card cues give the judges' reveal its own rhythm. The broadcast cameras, dialogue, instructions, race and results are phases of [one run controller](Assets/Scripts/DemoRun.cs), so the game can hand control to the player after the countdown and take it back for the finish.
-
-## Where I spent the frame budget
+## Optimizing
 
 The course generator targets **1,200 trees**. To keep the forest dense while reducing rendering work, I check each tree’s distance from the active camera and whether it falls inside a slightly padded camera view. Trees outside those limits return to a pool, ready to reuse farther down the slope. The extra margin keeps trees near the screen edges from popping in as the rider turns.
 
-![Unity Scene view on the left shows tree visibility changing as the rider moves downhill on the right](media/occlusion-cull.gif)
+![Unity Scene view shows example of occlusion culling](media/occlusion-cull.gif)
 
 | Problem | Implementation and tradeoff |
 | --- | --- |
@@ -47,13 +33,35 @@ The course generator targets **1,200 trees**. To keep the forest dense while red
 | A long course needs many floodlights | [NightCourse](Assets/Scripts/Environment/NightCourse.cs) checks distances every 0.2 seconds and enables lights within 115 metres of the rider. Distant fixtures stay visible without lighting the entire valley at once. |
 | Procedural windows leaked onto roofs and foundations | An [editor bake](Assets/Editor/VillageBaker.cs) separates wall, roof, trim, foundation, window and door surfaces. The [village shader](Assets/Shaders/Village.shader) uses world-scale materials and per-window variation. Geometry edits require a rebake. |
 
-## Feedback and replay
+## Environment Details
+
+Half the time developing the game was spent on building the environment. I ended up really zoning in on even small details like baking snow onto rocks that players will at most catch a glimpse of but I did it because I really wanted for the world to feel immersive. I think its cool that even low-poly games are able to make a player immersed if they are able to add in the proper world elements. I think its the work of a lot of small details that build up into a vibe. A couple of these features I include night-time lighting, camera work, snowfall, moving chairlift, sound effects. 
+
+### Trail Effects Against Snow
+| Carving | Braking |
+| --- | --- |
+| ![Narrow curved groove following the tail](media/carve.png) | ![Wider carve and braking](media/brake.png) |
+
+[The track mesh](Assets/Scripts/Player/SnowboardTrackEffect.cs) originally widened whenever the board turned across its direction of travel. That made a carve look like a skid. I moved the normal contact point to the animated tail marker and blend toward a full-width sweep only under braking.
+
+### The Lodge
+
+![The lodge and Rupert](media/lodge.png)
+
+### The Slope
+![The course under floodlights](media/course.png)
+
+[Course audio](Assets/Scripts/CourseAudio.cs) uses separate wind, riding and braking loops. A landing gets a short impact sound. A drumroll and three card cues give the judges' reveal its own rhythm. The broadcast cameras, dialogue, instructions, race and results are phases of [one run controller](Assets/Scripts/DemoRun.cs), so the game can hand control to the player after the countdown and take it back for the finish.
+
+## UX (Player Experience)
+
+### Feedback
 
 The instructions teach one idea at a time. During a run, the compact guide can be hidden independently of trick names and the wrong-way warning. I use horizontal travel direction for that warning so a rider climbing a ramp still reads as moving down the course. Landing outside the trails fades the rider back to the center route.
 
 ![Judges revealing their scores](media/judges.gif)
 
-Three routes give players different approaches to the ramps. A short combo window rewards linking tricks, while the [judging logic](Assets/Scripts/DemoRun.cs) weighs difficulty, successful landings and precision. Wipeouts deduct points after the score cap, so extra tricks cannot simply erase a crash. Small variations give the judges different opinions, but an earned perfect 30 is protected. **Play again** skips the lodge for a quick retry.
+A short combo window rewards linking tricks, while the [judging logic](Assets/Scripts/DemoRun.cs) weighs difficulty, successful landings and precision. Wipeouts deduct points after the score cap, so extra tricks cannot simply erase a crash. Except for when a perfect score (30) is obtained, the judges have a chance to give differing opinions (± 1-2) which also makes them feel more real to the player. Getting an immediate score and having the presentation of scores done in a fun suspenseful way, makes the result feel more addictive and makes the player want to try again. **Play again** skips the lodge for a quick retry.
 
 ## Modeling and animation
 
