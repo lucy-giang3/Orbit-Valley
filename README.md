@@ -51,7 +51,7 @@ Half the time developing the game was spent on building the environment. I ended
 ### The Slope
 ![The course under floodlights](media/course.png)
 
-[Course audio](Assets/Scripts/CourseAudio.cs) uses separate wind, riding and braking loops. A landing gets a short impact sound. A drumroll and three card cues give the judges' reveal its own rhythm. The broadcast cameras, dialogue, instructions, race and results are phases of [one run controller](Assets/Scripts/DemoRun.cs), so the game can hand control to the player after the countdown and take it back for the finish.
+[Course audio](Assets/Scripts/CourseAudio.cs) uses separate wind, riding and braking loops. A landing gets a short impact sound. A drumroll and three card cues give the judges' reveal more suspense. The broadcast cameras, dialogue, instructions, race and results are phases of [one run controller](Assets/Scripts/DemoRun.cs), so the game can hand control to the player after the countdown and take it back for the finish. The dialogue sound effects and typewriter effects help add 'character' to the NPCs.
 
 ## UX (Player Experience)
 
