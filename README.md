@@ -22,6 +22,8 @@ Spins and flips share a limited turning force. Reversing direction takes time, a
 
 ## Optimizing
 
+### Occlusion Culling
+
 The course generator targets **1,200 trees**. To keep the forest dense while reducing rendering work, I check each tree’s distance from the active camera and whether it falls inside a slightly padded camera view. Trees outside those limits return to a pool, ready to reuse farther down the slope. The extra margin keeps trees near the screen edges from popping in as the rider turns.
 
 ![Unity Scene view shows example of occlusion culling](media/occlusion-cull.gif)
@@ -33,9 +35,12 @@ The course generator targets **1,200 trees**. To keep the forest dense while red
 | A long course needs many floodlights | [NightCourse](Assets/Scripts/Environment/NightCourse.cs) checks distances every 0.2 seconds and enables lights within 115 metres of the rider. Distant fixtures stay visible without lighting the entire valley at once. |
 | Procedural windows leaked onto roofs and foundations | An [editor bake](Assets/Editor/VillageBaker.cs) separates wall, roof, trim, foundation, window and door surfaces. The [village shader](Assets/Shaders/Village.shader) uses world-scale materials and per-window variation. Geometry edits require a rebake. |
 
+### Procedural Map Generation
+As this game was originally meant to encapsulate a large ski resort, I wrote a procedural generation pipeline so layout parameters like trail counts, tree density, and clearance could be tuned without manually hand-sculpting every run. For the demo, I dialed back those settings to produce a tighter, more focused slope. The [terrain generator](Assets/Scripts/Environment/ProceduralSlopeGenerator.cs) creates a downhill mesh (two submeshes for snow and trails) with variable grade steepness, a flat runout transition, boundary ridges, and multi-layered relief (i.e. kickers, mounds, rollers). Trail edges are computed from smoothed lookup tables and clipped directly across triangles to keep the snow/path seam clean. The script also scans each lane edge for open segments outside tree clearance, measures the net prefab's mesh bounds in local space (handling Auto or explicit up/length axes), and chains panels end to end with overlap so barrier nets follow both curves and slope pitch without gaps. This saved a lot of labor in needing to place the nets individually while lining them up with each other and accounting for the slope of the hill. The [chairlift generator](Assets/Scripts/Environment/ChairliftGenerator.cs)) raycasts between slopeBottom and slopePeak to place towers and renders the cable with a LineRenderer, and advances seats along cumulative arc length in Update().
+
 ## Environment Details
 
-Half the time developing the game was spent on building the environment. I ended up really zoning in on even small details like baking snow onto rocks that players will at most catch a glimpse of but I did it because I really wanted for the world to feel immersive. I think its cool that even low-poly games are able to make a player immersed if they are able to add in the proper world elements. I think its the work of a lot of small details that build up into a vibe. A couple of these features I include night-time lighting, camera work, snowfall, moving chairlift, sound effects. 
+Roughly half of development time went into building the environment. I zoned into smaller details like baking snow onto rocks even if players might only catch them in passing. I found the process worth it because I took world-building as more of a cumulative craft. Low-poly worlds can still feel deeply immersive when the right elements, however small, are there to support player experience as a collective (i.e. nighttime lighting, cinematic camera work, snowfall, a moving chairlift, and sound effects).
 
 ### Trail Effects Against Snow
 | Carving | Braking |
